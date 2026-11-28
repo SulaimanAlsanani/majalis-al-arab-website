@@ -51,6 +51,8 @@ jobs:
           node --check assets/signature.js
           node --check assets/catalog.js
           node --check assets/faq.js
+          node --check restaurant-store/assets/product-art.js
+          node --check restaurant-store/storefront-qa.mjs
       # Test the actual optimized release bundle before granting deployment.
       - name: Install dependencies for production bundle validation
         run: |
@@ -76,7 +78,7 @@ jobs:
         run: |
           python3 -m py_compile restaurant-store/cache_photos.py
           python3 restaurant-store/cache_photos.py dist/restaurant-store
-          rm -f dist/restaurant-store/cache_photos.py
+          rm -f dist/restaurant-store/cache_photos.py dist/restaurant-store/storefront-qa.mjs
           test -s dist/restaurant-store/assets/photos/manifest.js
       - name: Package licensed Tajawal font fallback locally
         run: python3 scripts/bundle_fallback_fonts.py
@@ -105,6 +107,7 @@ jobs:
           python3 -m http.server 4174 --directory dist --bind 127.0.0.1 >/tmp/majalis-production-http.log 2>&1 &
           sleep 2
           SITE_ORIGIN=http://127.0.0.1:4174 node scripts/visual-qa.mjs
+          SITE_ORIGIN=http://127.0.0.1:4174 node restaurant-store/storefront-qa.mjs
       - name: Upload published-bundle visual QA evidence
         if: always()
         uses: actions/upload-artifact@v4
