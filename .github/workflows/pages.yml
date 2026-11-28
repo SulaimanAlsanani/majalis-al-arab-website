@@ -72,6 +72,12 @@ jobs:
           test -f dist/.nojekyll
           printf '{"commit":"%s"}\n' "$GITHUB_SHA" > dist/build-info.json
           test -s dist/build-info.json
+      - name: Cache illustrative restaurant photos in the published bundle
+        run: |
+          python3 -m py_compile restaurant-store/cache_photos.py
+          python3 restaurant-store/cache_photos.py dist/restaurant-store
+          rm -f dist/restaurant-store/cache_photos.py
+          test -s dist/restaurant-store/assets/photos/manifest.js
       - name: Package licensed Tajawal font fallback locally
         run: python3 scripts/bundle_fallback_fonts.py
       - name: Minify production CSS and JavaScript
