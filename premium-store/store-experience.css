@@ -1,0 +1,374 @@
+.experience-stack { display:grid; gap:14px; max-width:820px; }
+.experience-panel { background:#fff; border:1px solid #eadfdf; border-radius:16px; padding:18px; min-width:0; }
+.experience-panel h2 { margin:0; font-size:1.1rem; }
+.experience-panel p { margin:.45rem 0; overflow-wrap:anywhere; color:#543f45; }
+.service-bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-block:0 14px; }
+.service-bar p { margin:4px 0 0; font-size:.88rem; }
+.experience-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+.experience-actions [aria-pressed="true"] { background:#f8e8ec; color:#8e1b37; border-color:#b22345; }
+.experience-heading { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+.experience-heading span { color:#76203b; font-weight:700; }
+.order-view-switch { margin-block:14px; }
+.preview-statuses { padding:0; margin:12px 0; list-style:none; display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:6px; }
+.preview-statuses li { border:1px solid #e9dfe1; border-radius:8px; padding:7px 5px; text-align:center; font-size:.8rem; }
+.preview-statuses [aria-current="step"] { font-weight:700; background:#f8e8ec; border-color:#b22345; }
+.preview-order-items { margin-block:12px; padding-inline-start:20px; overflow-wrap:anywhere; }
+.experience-form { display:grid; gap:10px; max-width:820px; }
+.experience-form label,.experience-saved-address { display:grid; gap:5px; font-weight:700; }
+.experience-form :is(input,textarea,select),.experience-saved-address select { min-width:0; max-width:100%; min-height:40px; border:1px solid #dccfd1; border-radius:9px; padding:8px 10px; background:#fff; color:inherit; font:inherit; }
+.experience-form button[type="submit"] { justify-self:start; }
+.experience-field-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.experience-booking-summary { margin-block:12px; max-width:820px; }
+.experience-booking-summary a { display:inline-block; margin-top:6px; }
+#previewCouponForm { margin-block:12px; }
+#previewCouponForm input { width:min(148px,100%); }
+.experience-saved-address { max-width:430px; margin-block:8px; }
+@media(max-width:440px) {
+  .experience-panel { padding:14px; }
+  .preview-statuses { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .experience-field-grid { grid-template-columns:1fr; }
+}
+
+/* Meal cards share the same image and information layout across the store. */
+#app.page :is(.product-grid,.hs-complementary-grid,.basket-suggestion-grid):has(> .meal-row) {
+  --meal-list-gap:clamp(10px,2vw,26px);
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,max(264px,(100% - 2 * var(--meal-list-gap))/3)),1fr))!important;
+  gap:var(--meal-list-gap)!important;
+}
+
+#app.page .product-rail:has(> .meal-row) {
+  --meal-rail-gap:36px;
+  --visible-meal-cards:2;
+  gap:var(--meal-rail-gap)!important;
+}
+#app.page .product-rail > .meal-row {
+  flex:0 0 calc((100% + var(--meal-rail-gap))/var(--visible-meal-cards) - var(--meal-rail-gap))!important;
+}
+
+@media(min-width:1024px) {
+  #app.page .product-rail:has(> .meal-row) { --visible-meal-cards:3; }
+}
+
+@media(min-width:1200px) {
+  #app.page:has(#heroSlider) .product-rail:has(> .meal-row) {
+    --visible-meal-cards:4;
+    --meal-rail-gap:24px;
+  }
+  #app.page:has(#heroSlider) :is(.product-grid,.hs-complementary-grid):has(> .meal-row) {
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  }
+}
+
+#app.page .product-card.meal-row {
+  --meal-photo-bg:#f2efec;
+  display:grid!important;
+  grid-template:auto 1fr / minmax(0,1fr)!important;
+  align-items:stretch;
+  padding:0!important;
+  border:0!important;
+  border-radius:clamp(15px,1.7vw,26px)!important;
+  background:#fff!important;
+  box-shadow:0 2px 10px #3022290d!important;
+  transition:box-shadow .18s ease, transform .18s ease!important;
+}
+
+#app.page .meal-row:nth-child(3n+2) { --meal-photo-bg:#eef1ef; }
+#app.page .meal-row:nth-child(3n+3) { --meal-photo-bg:#f3eef2; }
+
+#app.page .product-card.meal-row:focus-within {
+  box-shadow:0 3px 9px #30222912, inset 0 0 0 1px #b6325526!important;
+}
+
+@media (hover:hover) and (pointer:fine) {
+  #app.page .product-card.meal-row:hover {
+    box-shadow:0 4px 12px #30222916, inset 0 0 0 1px #30222910!important;
+    transform:translateY(-2px)!important;
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  #app.page .product-card.meal-row {
+    transition:none!important;
+  }
+  #app.page .product-card.meal-row:hover {
+    transform:none!important;
+  }
+}
+
+#app.page .meal-row .product-card-image-wrap {
+  margin:0!important;
+  border-radius:0!important;
+  background:var(--meal-photo-bg)!important;
+}
+
+#app.page .meal-row .card-photo {
+  display:block!important;
+  position:relative!important;
+  height:auto!important;
+  aspect-ratio:8/7!important;
+  background:var(--meal-photo-bg)!important;
+  border-radius:0!important;
+}
+
+#app.page .meal-row .card-photo img {
+  position:absolute!important;
+  inset:10%!important;
+  width:80%!important;
+  height:80%!important;
+  object-fit:contain!important;
+}
+
+#app.page .meal-row .card-body {
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:8px!important;
+  min-width:0;
+  padding:clamp(9px,1.4vw,19px)!important;
+}
+
+.meal-title-row,.meal-purchase-row {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+  min-width:0;
+}
+.meal-purchase-row { margin-top:auto; }
+.meal-name { margin:0; min-width:0; }
+#app.page .meal-row .card-title {
+  display:block!important;
+  font-size:clamp(14px,1.3vw,18px)!important;
+  font-weight:750!important;
+  color:#2b2528!important;
+  white-space:normal!important;
+  overflow:visible!important;
+  overflow-wrap:anywhere;
+}
+.meal-details {
+  flex-shrink:0;
+  border:0;
+  background:transparent;
+  color:#76515b;
+  padding:3px 0;
+  min-height:26px;
+  font:inherit;
+  font-size:clamp(10px,.9vw,13px);
+  cursor:pointer;
+}
+.meal-details:hover { text-decoration:underline; }
+.meal-details:focus-visible { outline:2px solid #b63255; outline-offset:2px; }
+#app.page .meal-purchase-row .card-price {
+  white-space:nowrap!important;
+  color:#2b2528!important;
+  font-weight:800!important;
+}
+.meal-actions { display:flex; align-items:center; gap:6px; }
+#app.page .meal-actions :is(.add-button,.card-favorite-toggle) {
+  display:grid!important;
+  place-items:center!important;
+  width:36px!important;
+  height:36px!important;
+  min-width:36px!important;
+  min-height:36px!important;
+}
+#app.page .meal-actions .card-favorite-toggle:not([aria-pressed="true"]) { color:#7d7076!important; }
+#app.page .meal-actions .add-button:focus-visible { outline:2px solid #b63255; outline-offset:-2px; }
+
+@media(max-width:640px) {
+  #app.page :is(.product-grid,.hs-complementary-grid,.basket-suggestion-grid):has(> .meal-row) {
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    --meal-list-gap:8px;
+  }
+  #app.page .product-rail:has(> .meal-row) { --meal-rail-gap:8px; }
+  #app.page .meal-row .card-body { padding:8px!important; gap:4px!important; }
+  #app.page .meal-row .card-title { font-size:clamp(11px,3.2vw,15px)!important; }
+  .meal-title-row,.meal-purchase-row { gap:4px; }
+  .meal-actions { gap:2px; }
+  #app.page .meal-actions :is(.add-button,.card-favorite-toggle) {
+    flex:0 0 26px!important;
+    width:26px!important;
+    height:28px!important;
+    min-width:26px!important;
+    min-height:28px!important;
+  }
+}
+
+/* Keep section spacing consistent even when sections have their own legacy margins. */
+#app.page:has(#heroSlider) {
+  --home-section-gap:clamp(12px,1.2vw,16px);
+  display:flex;
+  flex-direction:column;
+  gap:var(--home-section-gap);
+}
+#app.page:has(#heroSlider) > *,
+#app.page:has(#heroSlider) :is(.home-content-group,.hs-personalized) > .home-showcase {
+  margin-block:0!important;
+}
+#app.page:has(#heroSlider) :is(.home-content-group,.hs-personalized) {
+  display:flex;
+  flex-direction:column;
+  gap:var(--home-section-gap);
+  padding-block:0!important;
+}
+
+/* Secondary banners use 80% of their original minimum height and can grow with the copy. */
+#app.page > .story-banner {
+  --story-min-height:clamp(204px,20.8vw,292px);
+  min-height:var(--story-min-height)!important;
+}
+#app.page > .story-banner .story-visual {
+  min-height:var(--story-min-height)!important;
+}
+#app.page > .story-banner .story-copy {
+  align-self:center;
+  min-width:0;
+  text-align:right;
+  padding-block:clamp(12px,1.5vw,24px)!important;
+  gap:7px!important;
+}
+#app.page > .story-banner .story-copy button {
+  margin-block-start:3px;
+  padding:5px 12px;
+}
+
+@media(max-width:720px) {
+  #app.page > .story-banner {
+    --story-min-height:clamp(140px,34vw,168px);
+    --story-visual-width:40%;
+    grid-template-columns:minmax(0,1fr) minmax(0,var(--story-visual-width))!important;
+    border-radius:clamp(12px,3.5vw,19px)!important;
+  }
+  #app.page > .story-banner :is(.story-mini-badge,.story-bottom-caption) { display:none!important; }
+  #app.page > .story-banner .story-visual {
+    height:auto!important;
+    min-height:0!important;
+    min-width:0;
+  }
+  #app.page > .story-banner .story-copy {
+    padding:9px clamp(9px,2.8vw,18px)!important;
+    gap:4px!important;
+  }
+  #app.page > .story-banner .story-copy button { margin-block-start:0; }
+}
+
+@media(max-width:380px) {
+  #app.page > .story-banner { --story-visual-width:37%; }
+}
+
+#home-experiences .home-experience-card {
+  justify-content:center;
+}
+
+#home-experiences .home-experience-card > b {
+  margin-block-start:3px;
+  padding:4px 9px;
+}
+
+#home-experiences .home-experience-card > b,
+#app.page > .story-banner .story-copy button {
+  box-sizing:border-box;
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 55%,transparent)!important;
+  border-radius:8px;
+  background:#ffffff7a!important;
+  line-height:1.45;
+}
+
+#app.page > .story-banner:not(.story-experiences) .story-floating {
+  object-fit:contain;
+  object-position:center bottom;
+  transform:none;
+}
+
+#app.page > .story-banner:not(.story-experiences) .story-floating-main {
+  left:4%;
+  bottom:7%;
+  width:49%;
+  height:66%;
+}
+
+#app.page > .story-banner:not(.story-experiences) .story-floating-second {
+  right:4%;
+  bottom:clamp(48px,5vw,64px);
+  width:40%;
+  height:43%;
+}
+
+#app.page > .story-banner:not(.story-experiences) .story-floating-third {
+  left:53%;
+  top:6%;
+  width:26%;
+  height:28%;
+}
+
+@media(max-width:720px) {
+  #app.page > .story-banner:not(.story-experiences) .story-floating-second {
+    bottom:7%;
+    height:50%;
+  }
+}
+
+#app.page > .story-banner.story-experiences .story-cta-footer {
+  grid-column:1 / -1;
+  justify-self:start;
+  padding-block:0 12px!important;
+  background:none;
+}
+
+#app.page > .story-banner.story-experiences .story-cta-footer button {
+  margin-block-start:0;
+}
+
+#app.page > .story-banner.story-experiences .story-visual {
+  min-height:calc(var(--story-min-height) - 55px)!important;
+  height:auto!important;
+}
+
+@media (max-width:1024px), (max-width:1366px) and (pointer:coarse) {
+  #app.page > .story-banner.story-experiences {
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  #app.page > .story-banner.story-experiences .story-visual {
+    display:grid!important;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    align-items:end;
+    align-content:center;
+    justify-items:center;
+    direction:ltr;
+    width:min(100%,560px);
+    justify-self:center;
+    gap:clamp(9px,1.3vw,18px);
+    padding:12px clamp(12px,2vw,24px);
+    height:auto!important;
+    min-height:0!important;
+    min-width:0;
+  }
+  #app.page > .story-banner.story-experiences .story-visual > div {
+    display:none!important;
+  }
+  #app.page > .story-banner.story-experiences .story-floating {
+    position:relative;
+    inset:auto!important;
+    width:100%!important;
+    height:clamp(76px,12vw,155px)!important;
+    object-fit:contain;
+    object-position:center bottom!important;
+    transform:none!important;
+    filter:drop-shadow(0 4px 6px #241e2022)!important;
+  }
+}
+
+@media (max-width:600px) {
+  #app.page > .story-banner.story-experiences .story-copy:not(.story-cta-footer) {
+    padding:12px 14px 4px!important;
+  }
+  #app.page > .story-banner.story-experiences .story-cta-footer {
+    padding:0 14px 12px!important;
+  }
+  #app.page > .story-banner.story-experiences .story-visual {
+    padding:3px 12px 13px;
+  }
+  #app.page > .story-banner.story-experiences .story-floating {
+    height:clamp(82px,27vw,132px)!important;
+  }
+}
