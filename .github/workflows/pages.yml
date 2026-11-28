@@ -59,7 +59,7 @@ jobs:
       # Test the actual optimized release bundle before granting deployment.
       - name: Install dependencies for production bundle validation
         run: |
-          npm install --no-save playwright@1.56.1 esbuild@0.25.12 @fontsource/tajawal@5.3.0
+          npm install --no-save playwright@1.56.1 esbuild@0.25.12 @fontsource/tajawal@5.3.0 @playwright/test@1.56.1
           npx playwright install --with-deps chromium
       - name: Configure Pages
         uses: actions/configure-pages@v5
@@ -109,6 +109,28 @@ jobs:
             node --check "$js"
           done
           python3 scripts/check_build_sizes.py
+      - name: Gate premium-store release on original Chromium suite
+        run: |
+          python3 -m http.server 8765 --directory dist/premium-store --bind 127.0.0.1 >/tmp/majalis-premium-http.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 20); do
+            if curl --fail --silent http://127.0.0.1:8765/ >/dev/null; then break; fi
+            sleep 1
+          done
+          curl --fail --silent http://127.0.0.1:8765/ >/dev/null
+          npx --no-install playwright test --config premium-store/tests/playwright.config.cjs
+      - name: Upload premium-store QA evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: majalis-premium-store-qa
+          path: |
+            test-results/
+            playwright-report/
+            premium-store/tests/test-results/
+            premium-store/tests/playwright-report/
+          if-no-files-found: warn
       - name: Gate production artifact on responsive browser QA
         run: |
           python3 -m http.server 4174 --directory dist --bind 127.0.0.1 >/tmp/majalis-production-http.log 2>&1 &
