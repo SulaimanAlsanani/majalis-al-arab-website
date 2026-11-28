@@ -1,9 +1,9 @@
 /* Local illustrative fallback assets. Not photographs of actual dishes.
- * Approved local photographs may be mapped by product ID in photos.
+ * Existing illustrative dish photographs from the Majalis preview are mapped only when dish names match; they are not verified photos of actual served meals.
  */
 (function(root){
 'use strict';
-const photos=Object.freeze({});
+const photos=Object.freeze({"3":"../assets/odoo-preview/img/dish-02.webp","8":"../assets/odoo-preview/img/dish-01.webp"});
 const symbols=['🍚','🍗','🍢','🍕','🍔','🥗','🍳','🍰','🥤','☕','🍽️','🎁'];
 const tones=['#D9A45D','#C57D47','#A76C4D','#D5A45E','#BD8353','#759361','#D7AC60','#B98079','#D4A65A','#94715B','#A68A60','#A77D48'];
 const esc=value=>String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[ch]));
