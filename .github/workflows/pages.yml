@@ -5,6 +5,7 @@ on:
     paths:
       - '*.html'
       - 'restaurant-store/**'
+      - 'premium-store/**'
       - 'assets/**'
       - 'scripts/check_site.py'
       - 'scripts/check_quality.py'
@@ -53,6 +54,8 @@ jobs:
           node --check assets/faq.js
           node --check restaurant-store/assets/product-art.js
           node --check restaurant-store/storefront-qa.mjs
+          node --check premium-store/store-experience.js
+          node --check premium-store/storefront-api.js
       # Test the actual optimized release bundle before granting deployment.
       - name: Install dependencies for production bundle validation
         run: |
@@ -66,6 +69,10 @@ jobs:
           cp -- ./*.html robots.txt sitemap.xml .nojekyll dist/
           cp -R assets/. dist/assets/
           cp -R restaurant-store dist/restaurant-store
+          mkdir -p dist/premium-store
+          cp premium-store/index.html premium-store/store-experience.css premium-store/store-experience.js premium-store/storefront-api.js dist/premium-store/
+          cp -R premium-store/assets dist/premium-store/assets
+          test -s dist/premium-store/index.html
           test -s dist/restaurant-store/index.html
           test -s dist/index.html
           test -s dist/assets/styles.css
