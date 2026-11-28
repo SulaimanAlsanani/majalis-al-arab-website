@@ -4719,7 +4719,7 @@ const SEATING=[
 const STORAGE='majalis_delivery_preview_cart_v2', FAV_KEY='majalis_delivery_preview_favorites_v1', CATALOG_MARK_KEY='majalis_active_catalog_revision_v1';
 const state={checkout:{coords:null,addressText:''},category:'الكل',query:'',sort:'default',priceFilter:'all',demoFilter:'all',quantity:1,note:'',cart:[],favorites:[],fulfillment:'pickup',generalNote:'',customer:{name:'',phone:'',city:'',district:'',street:'',building:'',unit:'',landmark:'',pickupBranch:''},origin:'/',searchMode:false};
 const el=id=>document.getElementById(id);
-function safeGet(key,fallback){try{const v=JSON.parse(localStorage.getItem(key));return v??fallback}catch{return fallback}}
+function safeGet(key,fallback){try{const v=JSON.parse(localStorage.getItem(key));if(v==null)return fallback;if(Array.isArray(fallback))return Array.isArray(v)?v:fallback;if(typeof fallback==='string')return typeof v==='string'?v:fallback;return v}catch{return fallback}}
 function normalizeSavedCart(raw,products=PRODUCTS){
  if(!Array.isArray(raw))return [];
  const allowed=new Set(products.filter(p=>p.available!==false).map(p=>p.id));
