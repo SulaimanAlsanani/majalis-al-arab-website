@@ -1165,6 +1165,15 @@ img.image-placeholder{object-fit:contain!important;background:#f5f6f7!important}
 .promo-box.promo-red{background:#ab864f;color:#fff}.promo-box.promo-midnight{background:#17272a;color:#fff}
 .home-experience-grid .home-experience-card{border-color:#e5e9e7}
 @media(max-width:520px){.product-card .card-body{padding:10px}.product-card .card-price{font-size:13px}.product-card .add-button{min-width:42px;min-height:42px}.promo-two{margin-block:18px 26px}.promo-box h3{line-height:1.4}}
+
+/* Local-image aware promotional artwork and mobile layout. */
+.promo-box{isolation:isolate;padding-inline-end:clamp(112px,18vw,240px)!important}
+.promo-food-art{position:absolute;inset-inline-end:0;inset-block:0;width:38%;overflow:hidden;z-index:-1;mask-image:linear-gradient(to right,#000 55%,transparent)}
+.promo-food-art img{width:100%;height:100%;object-fit:cover;display:block}
+.promo-box::before{pointer-events:none}
+.promo-box.promo-red{background:#806037}.promo-box.promo-midnight{background:#17272a}
+.product-card .card-title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:520px){.promo-box{padding-inline-end:40%!important;min-height:158px}.promo-food-art{width:40%}.promo-box h3{font-size:19px}.promo-box p{font-size:11px}.product-card .card-fav{min-width:40px;min-height:40px}}
 </style><meta name="robots" content="noindex,nofollow"></head>
 <body>
 <header class="site-header"><div class="wrap header-inner">
@@ -1203,7 +1212,7 @@ function imageFor(p){return approvedPhoto(p)||cachedPhoto(p)||(/^photo-[\w-]+$/.
 function missingFoodImage(){return 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 440"><rect width="650" height="440" fill="#f5f6f7"/><circle cx="325" cy="183" r="88" fill="white" stroke="#c6cbd0" stroke-width="5"/><circle cx="325" cy="183" r="66" fill="none" stroke="#d7dbdf" stroke-width="3"/><path d="M208 113v140m-13-140v48q13 26 26 0v-48m222 0v140m0-140q-30 40 0 78" fill="none" stroke="#89939b" stroke-width="6" stroke-linecap="round"/><text x="325" y="330" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" fill="#59636b">الصورة غير متوفرة</text></svg>')}
 function fallbackFor(p){return 'https://images.unsplash.com/'+p.photo+'?auto=format&fit=crop&w=650&q=78'}
 function imgTag(p,className='',alt=true){return '<img class="'+className+'" src="'+imageFor(p)+'" data-product-image="'+p.id+'" decoding="async" alt="'+(alt?escapeHtml(p.name)+(approvedPhoto(p)?'':' — صورة توضيحية'):'')+'" loading="lazy">'}
-function photoError(e){const t=e.target;if(t.tagName!=='IMG')return;const stage=Number(t.dataset.imageFailed||0);if(stage>=3)return;t.dataset.imageFailed=String(stage+1);t.removeAttribute('onerror');t.removeAttribute('data-fallback');t.hidden=false;const p=productById(t.dataset.productImage);t.src=p&&stage===0&&(approvedPhoto(p)||cachedPhoto(p))&&/^photo-[\w-]+$/.test(p.photo||'')?fallbackFor(p):p&&stage<2?localProductArt(p):missingFoodImage();if(p)t.alt=p.name+' — صورة توضيحية';t.classList.add('image-placeholder')}
+function photoError(e){const t=e.target;if(t.tagName!=='IMG')return;const p=productById(t.dataset.productImage);const choices=p?[approvedPhoto(p),cachedPhoto(p),/^photo-[\w-]+$/.test(p.photo||'')?fallbackFor(p):null,localProductArt(p),missingFoodImage()]:[missingFoodImage()];const tried=new Set((t.dataset.failedSources||'').split('|').filter(Boolean));tried.add(t.getAttribute('src')||'');t.dataset.failedSources=[...tried].join('|');const next=choices.find(src=>src&&!tried.has(src));if(!next)return;t.removeAttribute('onerror');t.hidden=false;t.classList.toggle('image-placeholder',next.startsWith('data:'));if(p&&t.alt)t.alt=p.name+' — صورة توضيحية';t.src=next}
 document.addEventListener('error',photoError,true);
 function currentPath(){const h=decodeURIComponent(location.hash.slice(1));return h.startsWith('/')?h:'/'}
 function route(path){location.hash='#'+path;if(currentPath()===path)render()}
@@ -1239,7 +1248,7 @@ function heroAction(label,path,category,primary){return '<button type="button" c
 
 const HERO_DISPLAY_PHOTOS={"main":["photo-1547592180-85f173990554","photo-1562967914-608f82629710","photo-1544025162-d76694265947"],"produce":["photo-1562967914-608f82629710","photo-1544025162-d76694265947","photo-1513104890138-7c749659a591"],"dairy":["photo-1544025162-d76694265947","photo-1513104890138-7c749659a591","photo-1568901346375-23c9450c58cd"],"meat":["photo-1513104890138-7c749659a591","photo-1568901346375-23c9450c58cd","photo-1512621776951-a57141f2eefd"],"frozen":["photo-1568901346375-23c9450c58cd","photo-1512621776951-a57141f2eefd","photo-1533089860892-a7c6f0a88666"],"bakery":["photo-1512621776951-a57141f2eefd","photo-1533089860892-a7c6f0a88666","photo-1488477181946-6428a0291777"],"drinks":["photo-1533089860892-a7c6f0a88666","photo-1488477181946-6428a0291777","photo-1544145945-f90425340c7e"],"pantry":["photo-1488477181946-6428a0291777","photo-1544145945-f90425340c7e","photo-1442512595331-e89e73853f31"],"canned":["photo-1544145945-f90425340c7e","photo-1442512595331-e89e73853f31","photo-1504674900247-0877df9cc836"],"snacks":["photo-1442512595331-e89e73853f31","photo-1504674900247-0877df9cc836","photo-1547592180-85f173990554"],"cleaning":["photo-1504674900247-0877df9cc836","photo-1547592180-85f173990554","photo-1547592180-85f173990554"],"care":["photo-1547592180-85f173990554","photo-1547592180-85f173990554","photo-1562967914-608f82629710"]};
 function heroCategoryArt(slide){
- const set=PRODUCTS.filter(p=>p.category===slide.category).slice(0,3);if(!set.length)set.push(...PRODUCTS.slice(0,3));
+ const matching=PRODUCTS.filter(p=>p.category===slide.category);const set=matching.length?matching.slice(0,3):PRODUCTS.slice(0,3);while(set.length<3)set.push(set[0]);
  const photo=(p,w)=>approvedPhoto(p)||cachedPhoto(p)||(/^photo-[\w-]+$/.test(p.photo||'')?'https://images.unsplash.com/'+p.photo+'?auto=format&fit=crop&w='+w+'&q=82':localProductArt(p));
  const groupName=slide.category||slide.short||'تسوق الآن';
  return '<div class="hero-showcase" aria-hidden="true">'+
@@ -1266,7 +1275,7 @@ const representative=PRODUCTS.find(p=>p.category===category);const photo=(window
 return '<button class="feature-category" data-category="'+category+'"><span class="feature-category-icon"><img src="'+photo+'" data-product-image="'+(representative?.id||'')+'" alt="" loading="lazy" decoding="async"></span><strong>'+label+'</strong></button>';
 }).join('')+'</div></section>';
 }
-function promotionalBanners(){return '<div class="promo-two"><button class="promo-box promo-red" data-go="/offers"><span>باقات للمعاينة</span><h3>وجبات للمشاركة<br>بكل سهولة</h3><p>استكشف باقات الوجبات العائلية التجريبية</p><b>تصفح الباقات ←</b><i>🍽️</i></button><button class="promo-box promo-midnight" data-category="القهوة والشاي"><span>قهوة وشاي</span><h3>فنجان على مزاجك<br>بمكان واحد</h3><p>اختيارات من القهوة والشاي</p><b>اكتشف الأقسام ←</b><i>☕</i></button></div>'}
+function promotionalBanners(){return '<div class="promo-two"><button class="promo-box promo-red" data-go="/offers"><span>باقات للمعاينة</span><h3>وجبات للمشاركة<br>بكل سهولة</h3><p>استكشف باقات الوجبات العائلية التجريبية</p><b>تصفح الباقات ←</b><div class="promo-food-art">'+imgTag(productById(101),'',false)+'</div></button><button class="promo-box promo-midnight" data-category="القهوة والشاي"><span>قهوة وشاي</span><h3>فنجان على مزاجك<br>بمكان واحد</h3><p>اختيارات من القهوة والشاي</p><b>اكتشف الأقسام ←</b><div class="promo-food-art">'+imgTag(productById(91),'',false)+'</div></button></div>'}
 function productShowcase(title,description,ids,more,key){const rows=ids.map(productById).filter(Boolean);const sid='home-carousel-'+key;return '<section class="home-showcase horizontal-showcase" aria-label="'+title+'"><div class="home-section-head"><div><span>'+description+'</span><h2>'+title+'</h2></div><div class="showcase-head-actions"><div class="showcase-arrows" aria-label="التنقل بين منتجات '+title+'"><button type="button" data-slide-dir="-1" data-slide-track="'+sid+'" aria-label="المنتجات السابقة" title="السابق">→</button><button type="button" data-slide-dir="1" data-slide-track="'+sid+'" aria-label="المنتجات التالية" title="التالي">←</button></div><button data-go="'+(more||'/menu')+'">عرض الكل ←</button></div></div><div class="product-rail" id="'+sid+'" data-auto-rail tabindex="0" aria-label="منتجات '+title+' — مرر أفقيًا">'+rows.map(card).join('')+'</div><div class="showcase-foot"><small>مرّر أفقيًا أو استخدم الأسهم • انتقال تلقائي كل 3 ثوانٍ</small><span class="showcase-counter" id="counter-'+sid+'" aria-live="off">1 / '+rows.length+'</span></div></section>'}
 function homeTrustStrip(){return '<div class="home-trust-strip"><div><span>🥬</span><strong>أقسام متنوعة</strong><small>تشكيلة تجريبية من أطباق المطعم</small></div><div><span>🛒</span><strong>سلة واضحة</strong><small>عدّل الكميات وأضف الملاحظات</small></div><div><span>🔎</span><strong>بحث سريع</strong><small>اعثر على المنتج أو القسم بسهولة</small></div><div><span>📦</span><strong>خطوة للتشغيل</strong><small>يتطلب الإطلاق ربط المخزون والدفع</small></div></div>'}
 /* Editorial campaign blocks use native CSS ornaments instead of misleading food photography */
@@ -1298,13 +1307,13 @@ function renderHome(){
  productShowcase('البروست والمقليات','وجبات مقرمشة',byCategory('البروست والمقليات'),'/menu','dairy')+
  productShowcase('المشويات','نكهات من الشواية',byCategory('المشويات'),'/menu','meat')+'</section>'+
  '<section class="home-content-group home-offers-group">'+homeSectionIntro('تسوّق أكثر','عروض وباقات متنوعة','عروض تجريبية لا تعكس تخفيضات فعلية.','/offers')+
- productShowcase('باقات تسوق','مجموعات للتجربة',byCategory('العروض والباقات'),'/offers','offers')+'</section>'+
+ productShowcase('باقات الوجبات','مجموعات للتجربة',byCategory('العروض والباقات'),'/offers','offers')+'</section>'+
  '<section class="home-content-group home-taste-group">'+homeSectionIntro('المطبخ والضيافة','نكهات لكل وقت','فطور ومقبلات وسندويتشات ومشروبات.')+
  productShowcase('وجبات الإفطار','بداية شهية لليوم',byCategory('وجبات الإفطار'),'/menu','pantry')+
  productShowcase('المقبلات والسلطات','إضافات تكمل وجبتك',byCategory('المقبلات والسلطات'),'/menu','drinks')+
  productShowcase('البرجر والسندويتشات','سندويتشات وبرجر',byCategory('البرجر والسندويتشات'),'/menu','bakery')+
  productShowcase('العصائر والمشروبات','مشروبات منعشة',byCategory('العصائر والمشروبات'),'/menu','snacks')+productShowcase('الحلويات','ختمة حلوة',byCategory('الحلويات'),'/menu','desserts')+'</section>'+
- '<section class="home-content-group home-explore-group">'+homeSectionIntro('لمنزلك','الضيافة والمشاركة','اختر من وجبات المشاركة والقهوة والمعجنات.')+
+ '<section class="home-content-group home-explore-group">'+homeSectionIntro('لأهل المجلس','الضيافة والمشاركة','اختر من وجبات المشاركة والقهوة والمعجنات.')+
  productShowcase('القهوة والشاي','خيارات القهوة والشاي',byCategory('القهوة والشاي'),'/menu','cleaning')+
  productShowcase('الوجبات العائلية','وجبات تناسب اللمة',byCategory('الوجبات العائلية'),'/menu','care')+
  productShowcase('البيتزا والمعجنات','اختيارات من الفرن',byCategory('البيتزا والمعجنات'),'/menu','frozen')+
