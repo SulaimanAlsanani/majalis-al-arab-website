@@ -4726,7 +4726,7 @@ function normalizeSavedCart(raw,products=PRODUCTS){
  const lines=[];const indexes=new Map();
  for(const candidate of raw.slice(0,500)){
   if(!candidate||!Number.isInteger(candidate.id)||!allowed.has(candidate.id)||!Number.isInteger(candidate.qty)||candidate.qty<1||candidate.qty>99)continue;
-  const note=String(candidate.note||'').trim().slice(0,250);
+  const note=typeof candidate.note==='string'?candidate.note.trim().slice(0,250):'';
   const key=JSON.stringify([candidate.id,note]);
   if(indexes.has(key)){const prior=lines[indexes.get(key)];prior.qty=Math.min(99,prior.qty+candidate.qty)}
   else{indexes.set(key,lines.length);lines.push({id:candidate.id,qty:candidate.qty,note})}
