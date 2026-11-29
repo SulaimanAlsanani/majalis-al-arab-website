@@ -289,3 +289,21 @@ test('secondary banner labels are hidden on phones and retained on wider screens
     expect(rendered.reduce((total,result)=>total+result.visibleBadges,0)).toBe(width>720?9:0);
   }
 });
+
+test('corrupted persisted cart notes and recent-product data do not prevent startup', async ({page}) => {
+  const errors=[];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.addInitScript(() => {
+    localStorage.setItem('majalis_active_catalog_revision_v1', JSON.stringify('preview'));
+    localStorage.setItem('majalis_delivery_preview_cart_v2', JSON.stringify([{id:1,qty:1,note:{toString:null}}]));
+    localStorage.setItem('majalis_recent_product_ids_v1', JSON.stringify({bad:true}));
+  });
+  await page.goto('/');
+  await expect(page.locator('#heroSlider')).toBeVisible();
+  await expect(page.locator('#headerCount')).toHaveText('1');
+  const lines=await page.evaluate(() => normalizeSavedCart([{id:1,qty:1,note:{toString:null}}],[{id:1}]));
+  expect(lines).toEqual([{id:1,qty:1,note:''}]);
+  await page.goto('/#/%ZZ');
+  await expect(page.locator('#heroSlider')).toBeVisible();
+  expect(errors).toEqual([]);
+});
